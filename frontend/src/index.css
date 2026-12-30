@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+:root {
+  /* 35mm Screening Room — Warm Obsidian, Silver Screen Ivory, Projection Amber */
+  --bg-canvas: #08080a;
+  --bg-surface: #121216;
+  --bg-elevated: #19191f;
+  --bg-overlay: #1e1e26;
+
+  --ivory: #f5f2eb;
+  --amber-projector: #d4a853;
+  --color-match: #4ade80;
+  --color-pass: #fb7185;
+
+  --text-primary: rgba(245, 242, 235, 0.96);
+  --text-secondary: rgba(214, 211, 204, 0.78);
+  --text-muted: rgba(161, 158, 152, 0.65);
+
+  --border-subtle: rgba(245, 242, 235, 0.08);
+  --border-glass: rgba(245, 242, 235, 0.13);
+  --border-strong: rgba(245, 242, 235, 0.22);
+
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Full-Bleed Cinema Surface System */
+.glass-header {
+  background-color: rgba(8, 8, 10, 0.72);
+  backdrop-filter: blur(20px) saturate(130%);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.glass-clear {
+  background-color: rgba(245, 242, 235, 0.06);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.glass-frosted {
+  background-color: rgba(18, 18, 22, 0.80);
+  backdrop-filter: blur(20px) saturate(125%);
+  -webkit-backdrop-filter: blur(20px) saturate(125%);
+  border: 1px solid var(--border-glass);
+  box-shadow:
+    0 1px 0 rgba(245, 242, 235, 0.06) inset,
+    0 14px 36px -10px rgba(0, 0, 0, 0.55);
+}
+
+.glass-dense {
+  background-color: rgba(16, 16, 20, 0.95);
+  backdrop-filter: blur(28px) saturate(130%);
+  -webkit-backdrop-filter: blur(28px) saturate(130%);
+  border: 1px solid var(--border-strong);
+  box-shadow:
+    0 1px 0 rgba(245, 242, 235, 0.08) inset,
+    0 24px 56px -12px rgba(0, 0, 0, 0.75);
+}
+
+.glass-dock {
+  background-color: rgba(14, 14, 18, 0.86);
+  backdrop-filter: blur(22px) saturate(130%);
+  -webkit-backdrop-filter: blur(22px) saturate(130%);
+  border: 1px solid var(--border-glass);
+  box-shadow:
+    0 1px 0 rgba(245, 242, 235, 0.08) inset,
+    0 14px 36px -6px rgba(0, 0, 0, 0.65);
+}
+
+.glass-pill-active {
+  background-color: rgba(245, 242, 235, 0.12);
+  border: 1px solid rgba(245, 242, 235, 0.18);
+}
+
+.btn-starlight {
+  background-color: var(--ivory);
+  color: #08080a;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.30);
+}
+
+@media (hover: hover) {
+  .btn-starlight:hover {
+    background-color: #ffffff;
+  }
+}
+
+/* Reduced transparency accessibility fallback */
+html.reduced-transparency .glass-header,
+html.reduced-transparency .glass-frosted,
+html.reduced-transparency .glass-dock {
+  background-color: #121216;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html.reduced-transparency .glass-clear {
+  background-color: #1a1a20;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html.reduced-transparency .glass-dense {
+  background-color: #0d0d11;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Reduced motion accessibility fallback */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html.reduced-motion *,
+html.reduced-motion *::before,
+html.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Hidden Scrollbars (scrolling still works seamlessly) */
+.ww-scroll,
+.ww-scroll-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.ww-scroll::-webkit-scrollbar,
+.ww-scroll-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: 2px;
+}
